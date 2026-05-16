@@ -1,16 +1,3 @@
-const REQUEST_TIMEOUT_MS = 8000;
-
-async function fetchJson(url) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { signal: controller.signal });
-    return await res.json();
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 function normalizeF1(race) {
   const driver = race?.Results?.[0]?.Driver;
   const constructor = race?.Results?.[0]?.Constructor;
@@ -18,7 +5,7 @@ function normalizeF1(race) {
   return {
     id: `f1-${race.round}`,
     title: `${race.raceName} — Winner: ${driver.givenName} ${driver.familyName}`,
-    description: `${constructor?.name} takes victory at Round ${race.round} of the Formula 1 season.`,
+    description: `${constructor?.name} takes victory at Round ${race.round} of the F1 season.`,
     thumbnail: `https://picsum.photos/seed/f1${race.round}/800/450`,
     source: 'Formula 1',
     url: 'https://formula1.com',
@@ -73,7 +60,8 @@ function normalizeCricket(event) {
 
 export async function fetchF1Results() {
   try {
-    const data = await fetchJson('https://ergast.com/api/f1/current/results.json?limit=5');
+    const res = await fetch('/api/sports?type=f1');
+    const data = await res.json();
     const races = data?.MRData?.RaceTable?.Races || [];
     return races.map(normalizeF1).filter(Boolean);
   } catch {
@@ -83,7 +71,8 @@ export async function fetchF1Results() {
 
 export async function fetchFootballScores() {
   try {
-    const data = await fetchJson('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard');
+    const res = await fetch('/api/sports?type=football');
+    const data = await res.json();
     const events = data?.events || [];
     return events.slice(0, 5).map(normalizeFootball).filter(Boolean);
   } catch {
@@ -93,7 +82,8 @@ export async function fetchFootballScores() {
 
 export async function fetchCricketScores() {
   try {
-    const data = await fetchJson('https://site.api.espn.com/apis/site/v2/sports/cricket/scoreboard');
+    const res = await fetch('/api/sports?type=cricket');
+    const data = await res.json();
     const events = data?.events || [];
     return events.slice(0, 5).map(normalizeCricket).filter(Boolean);
   } catch {
