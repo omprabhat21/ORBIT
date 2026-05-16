@@ -1,11 +1,13 @@
-import { Search, Bell } from 'lucide-react';
+import { Search, Bell, RefreshCw } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
+import { useFeed } from '../../context/FeedContext';
 
 const pageTitles = { '/': 'Home', '/trending': 'Trending', '/bookmarks': 'Bookmarks', '/settings': 'Settings' };
 
 export default function Navbar() {
   const { pathname } = useLocation();
   const title = pageTitles[pathname] || 'Orbit';
+  const { lastUpdated, refresh, isLoading } = useFeed();
 
   return (
     <header className="sticky top-0 z-50 h-16 flex items-center justify-between gap-4 px-4 bg-orbit-bg border-b border-orbit-border">
@@ -18,6 +20,15 @@ export default function Navbar() {
         </div>
       </div>
       <div className="flex items-center gap-3">
+        {lastUpdated && (
+          <span className="text-orbit-muted text-xs hidden md:block">
+            Updated {lastUpdated.toLocaleTimeString()}
+          </span>
+        )}
+        <button onClick={refresh} disabled={isLoading}
+          className="text-orbit-muted hover:text-orbit-text transition-colors disabled:opacity-40">
+          <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} />
+        </button>
         <div className="flex items-center gap-1.5 bg-orbit-elevated px-2.5 py-1 rounded-full">
           <span className="live-dot" />
           <span className="text-orbit-green text-xs font-bold">LIVE</span>

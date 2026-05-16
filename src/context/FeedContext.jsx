@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { createContext, useContext, useState, useMemo } from 'react';
 import { mockFeedItems } from '../data/mockData';
+import { useLiveFeed } from '../hooks/useLiveFeed';
 
 const FeedContext = createContext();
 
@@ -10,12 +11,15 @@ export function FeedProvider({ children }) {
       return JSON.parse(localStorage.getItem('orbit_interests')) || [];
     } catch { return []; }
   });
-  const [isLoading, setIsLoading] = useState(false);
+
+  const { liveItems, isLoading, lastUpdated, refresh } = useLiveFeed();
+
+  const feedItems = liveItems.length > 0 ? liveItems : mockFeedItems;
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === 'all') return mockFeedItems;
-    return mockFeedItems.filter(item => item.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === 'all') return feedItems;
+    return feedItems.filter(item => item.category === activeCategory);
+  }, [activeCategory, feedItems]);
 
   const saveInterests = (interests) => {
     setUserInterests(interests);
@@ -25,9 +29,11 @@ export function FeedProvider({ children }) {
   return (
     <FeedContext.Provider value={{
       activeCategory, setActiveCategory,
-      feedItems: mockFeedItems,
+      feedItems,
       filteredItems,
       isLoading,
+      lastUpdated,
+      refresh,
       userInterests,
       setUserInterests: saveInterests,
     }}>
