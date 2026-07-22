@@ -81,3 +81,52 @@ Open http://localhost:3000
 ---
 
 ## Project Structure
+
+orbit/
+├── api/
+│ ├── news.js # NewsAPI + GNews proxy
+│ └── sports.js # ESPN + Ergast proxy
+├── src/
+│ ├── components/
+│ │ ├── feed/
+│ │ ├── layout/
+│ │ ├── onboarding/
+│ │ ├── trending/
+│ │ └── ui/
+│ ├── context/
+│ ├── data/
+│ ├── hooks/
+│ ├── pages/
+│ └── services/
+
+
+---
+
+## Roadmap
+
+- [x] Phase 1 — React UI with static data
+- [x] Phase 2 — Live API integrations + Vercel serverless proxy
+- [ ] Phase 3 — Reddit integration
+- [ ] Phase 4 — Follow specific teams and creators
+- [ ] Phase 5 — MongoDB + user accounts
+- [ ] Phase 6 — AI daily summaries
+
+---
+
+## Why I Built This
+
+I wanted to stop mindlessly scrolling Instagram and instead have one place that shows me things I actually care about — cricket scores, F1 results, gaming news, and what's happening in the world. Orbit is that place.
+
+---
+
+## Author
+
+**Om Prabhat**
+- GitHub: [@omprabhat21](https://github.com/omprabhat21)
+- Live: [orbit-beryl-zeta.vercel.app](https://orbit-beryl-zeta.vercel.app)
+
+---
+
+<div align="center">
+Built with ❤️ by Om Prabhat
+</div>
