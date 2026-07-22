@@ -1,16 +1,83 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# ⬤ Orbit
+### Your interests. One place.
 
-Currently, two official plugins are available:
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-orbit--beryl--zeta.vercel.app-6c63ff?style=for-the-badge&logo=vercel)](https://orbit-beryl-zeta.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-omprabhat21%2FORBIT-181717?style=for-the-badge&logo=github)](https://github.com/omprabhat21/ORBIT)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+</div>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What is Orbit?
 
-## Expanding the ESLint configuration
+Orbit is a personalized interest aggregation dashboard that pulls live updates from sports, gaming, news, and entertainment into one clean unified feed — so you stop switching between 10 different apps.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Built as an alternative to mindless social media scrolling. Follow what actually matters to you.
+
+---
+
+## Features
+
+- 🎯 **Personalized Feed** — select your interests on first launch, feed adapts to you
+- ⚽ **Live Sports Scores** — real-time football, cricket, and F1 data via ESPN and Ergast
+- 📰 **Real News** — live articles from NewsAPI and GNews across all categories
+- 🔖 **Bookmarks** — save articles to read later, persisted locally
+- 🔥 **Trending Section** — top topics across all your interests
+- 📋 **What You Missed Today** — daily summary of major updates
+- 🔄 **Auto Refresh** — feed updates every 15 minutes automatically
+- 📱 **Mobile Responsive** — works perfectly on any device
+
+---
+
+## Categories
+
+| Category | Source |
+|---|---|
+| ⚽ Football | ESPN live scores |
+| 🏏 Cricket | ESPN live scores |
+| 🏎️ Formula 1 | Ergast API |
+| 🎮 Gaming | GNews |
+| 📺 YouTube | GNews |
+| 🎬 Entertainment | GNews |
+| 🗳️ Politics | NewsAPI |
+| 🎯 Esports | GNews |
+
+---
+
+## Tech Stack
+
+**Frontend**
+- React 18 + Vite
+- Tailwind CSS
+- React Router v6
+- Lucide React
+- date-fns
+
+**Backend**
+- Vercel Serverless Functions
+- NewsAPI
+- GNews API
+- ESPN Public API
+- Ergast F1 API
+
+**Deployment**
+- Vercel + GitHub CI/CD
+
+---
+
+## Getting Started
+
+```bash
+git clone https://github.com/omprabhat21/ORBIT.git
+cd ORBIT
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+---
+
+## Project Structure
